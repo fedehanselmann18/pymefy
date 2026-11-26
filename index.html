@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pymefy · Llevá tu negocio al mundo digital</title>
+<meta name="description" content="Estudio digital para pymes. Landings y tiendas en Tiendanube a medida, y sistemas de gestión hechos para tu negocio.">
+<meta property="og:title" content="Pymefy · Llevá tu negocio al mundo digital">
+<meta property="og:description" content="Landings, tiendas en Tiendanube y sistemas de gestión a medida para pymes.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#F7F7F5; --paper:#FFFFFF; --ink:#0A0A0A; --ink-2:#3A3A3A; --muted:#6B6B6B; --line:#E4E4E0;
+  --cobalt:#1F3FD6; --cobalt-dark:#1832AE; --cobalt-light:#5B78FF; --circuit:#7FA0FF; --cobalt-soft:#EAEEFC;
+  --radius:12px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:Manrope,Inter,sans-serif;letter-spacing:-.025em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.fy{color:var(--cobalt)}
+.kicker{font:600 13px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+/* botones: 3 tamaños fijos (S 32 · M 40 · L 48), padding lateral = 2x vertical, 6 estados */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;min-height:48px;padding:0 32px;font:600 16px/1 Inter;transition:transform .15s,background .15s,box-shadow .15s,color .15s;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.btn-m{min-height:40px;padding:0 20px;font-size:15px}
+.btn-s{min-height:32px;padding:0 14px;font-size:14px}
+.btn:focus-visible{outline:3px solid var(--cobalt-light);outline-offset:3px}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.45;pointer-events:none;box-shadow:none}
+.btn.is-loading{pointer-events:none;color:transparent;position:relative}
+.btn.is-loading::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-color:#fff #fff transparent transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-primary{background:var(--cobalt);color:#fff;box-shadow:0 8px 24px -8px rgba(31,63,214,.6)}
+.btn-primary:hover{background:var(--cobalt-dark);transform:translateY(-2px)}
+.btn-primary:active{background:#132891;box-shadow:0 4px 12px -6px rgba(31,63,214,.6)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--white)}
+.btn-ghost:active{background:#2A2A2A;color:var(--white)}
+.btn svg{width:18px;height:18px}
+section{padding:104px 0}
+.sec-head{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+.sec-head p{color:var(--ink-2);font-size:18px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(247,247,245,.85);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-.04em}
+.brand img{width:36px;height:36px}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav ul a:hover{color:var(--cobalt)}
+
+/* hero */
+.hero{padding:72px 0 96px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;margin:0 0 24px}
+.hero .lead{font-size:20px;color:var(--ink-2);max-width:540px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero .proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:var(--muted)}
+.hero .proof span{display:flex;align-items:center;gap:8px}
+.hero .proof i{width:8px;height:8px;border-radius:50%;background:var(--cobalt);display:inline-block}
+.grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 75% 40%,#000 20%,transparent 75%);opacity:.6}
+
+/* mockup: compu + celular con proyectos reales */
+.stage{position:relative;padding:8px 0 40px}
+.laptop{position:relative;margin-right:56px;animation:float 8s ease-in-out infinite}
+.lid{background:#16171B;border-radius:18px 18px 8px 8px;padding:12px 12px 14px;box-shadow:0 50px 90px -40px rgba(10,10,10,.55),inset 0 0 0 1px #2A2C33}
+.lid::before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#33353D}
+.display{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#fff}
+.urlbar{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:rgba(251,251,250,.96);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.urlbar i{width:7px;height:7px;border-radius:50%;background:#DADAD6}
+.urlbar span{margin-left:8px;flex:1;background:#F0F0ED;border-radius:6px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .4s}
+.slide{position:absolute;inset:26px 0 0;opacity:0;transition:opacity .8s ease}
+.slide.on{opacity:1}
+.slide img{display:block;width:100%;height:auto;will-change:transform}
+.base{position:relative;height:14px;margin:0 -6%;background:linear-gradient(#D9D9D5,#B9B9B4);border-radius:2px 2px 14px 14px;box-shadow:0 18px 30px -16px rgba(10,10,10,.45)}
+.base::before{content:"";position:absolute;top:0;left:50%;width:18%;height:5px;margin-left:-9%;border-radius:0 0 8px 8px;background:#A9A9A4}
+.phone{position:absolute;right:0;bottom:6px;width:150px;aspect-ratio:9/19;background:#0A0A0A;border-radius:28px;padding:7px;box-shadow:0 40px 70px -25px rgba(10,10,10,.55);animation:float 8s ease-in-out -4s infinite;z-index:4}
+.phone .screen{position:relative;height:100%;border-radius:22px;overflow:hidden;background:#fff}
+.phone .screen img{display:block;width:100%;height:auto;animation:phonescroll 16s ease-in-out infinite alternate}
+.caption{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:var(--muted);min-height:22px}
+.caption b{font:700 15px Manrope;color:var(--ink);letter-spacing:-.01em}
+.caption .dots{display:flex;gap:6px;margin-left:auto;margin-right:170px}
+.caption .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+.caption .dots i.on{background:var(--cobalt);width:20px;border-radius:4px}
+.circuit{position:absolute;top:-34px;right:-14px;width:170px;opacity:.9;z-index:-1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes phonescroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--dist,-70%))}}
+
+/* strip: banda de servicios con íconos, entre dos líneas */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{display:flex;gap:64px;white-space:nowrap;animation:slide 40s linear infinite;width:max-content}
+.marquee span{display:flex;align-items:center;gap:12px;font:700 19px Manrope;letter-spacing:-.01em;color:var(--ink)}
+.marquee svg{width:26px;height:26px;flex:none;stroke:var(--cobalt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.strip:hover .marquee{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* servicios: órbita de tarjetas chicas */
+.sorbit{position:relative;height:350px;margin-top:-20px}
+.sorbit::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:120px;margin-top:-30px;border:1.5px dashed #C9D2F6;border-radius:50%;opacity:.6}
+.card{position:absolute;left:50%;top:50%;width:270px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -30px rgba(10,10,10,.35);will-change:transform,opacity}
+.card .ico{width:44px;height:44px;border-radius:10px;background:var(--cobalt-soft);display:grid;place-items:center}
+.card .ico svg{width:22px;height:22px;stroke:var(--cobalt)}
+.card h3{font-size:21px;font-weight:800}
+.card p{color:var(--ink-2);font-size:15px;line-height:1.5}
+.card .tag{align-self:flex-start}
+.card>*{opacity:var(--fade,1)}
+.card.feature{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.card.feature p{color:#C8C8C8}
+.card.feature .ico{background:#1C1F2E}
+.card.feature .ico svg{stroke:var(--cobalt-light)}
+.orbit-nav{display:flex;align-items:center;gap:12px;margin-top:8px}
+.orbit-nav .now{font-size:14px;color:var(--muted);margin-right:auto}
+.orbit-nav .now b{color:var(--ink);font-weight:600}
+.btn-icon{width:44px;min-height:44px;padding:0;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn-icon:hover{background:var(--ink);color:var(--white)}
+.btn-icon svg{width:20px;height:20px}
+@media (max-width:640px){.sorbit{height:330px}.card{width:230px;padding:20px}.card h3{font-size:19px}.sorbit::before{display:none}}
+@media (prefers-reduced-motion:reduce){.sorbit{height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{position:static;width:auto}.sorbit::before,.orbit-nav{display:none}}
+.card.feature h3 .fy{color:var(--cobalt-light)}
+.tag{align-self:flex-start;font:600 12px Inter;letter-spacing:.04em;padding:6px 12px;border-radius:6px;background:var(--cobalt);color:#fff}
+.extra{margin-top:22px;border-radius:var(--radius);border:1.5px dashed #C9D2F6;background:var(--cobalt-soft);padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.extra b{font:800 20px Manrope;letter-spacing:-.02em}
+.extra p{color:var(--ink-2);font-size:16px;margin-top:4px}
+
+/* trabajos */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.work{border-radius:var(--radius);overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.work .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.work .shot{height:280px;position:relative;overflow:hidden;display:grid;place-items:center}
+.work .info{padding:26px 30px 30px;display:flex;flex-direction:column;gap:10px}
+.work .meta{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.work .meta span{background:#F0F0ED;border-radius:6px;padding:4px 10px}
+.work h3{font-size:24px;font-weight:800}
+.work p{color:var(--ink-2)}
+.shot-a{background:linear-gradient(135deg,#E9E3D8,#CDBFA8)}
+.shot-b{background:linear-gradient(135deg,#0E1120,#1F3FD6)}
+.mini{width:78%;background:#fff;border-radius:12px;box-shadow:0 30px 50px -25px rgba(0,0,0,.45);padding:16px;display:flex;flex-direction:column;gap:10px}
+.mini .h{height:96px;border-radius:8px;background:linear-gradient(120deg,#8B7355,#C9B28F);display:flex;align-items:flex-end;padding:12px;color:#fff;font:800 16px Manrope}
+.mini .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini .g i{aspect-ratio:1;border-radius:6px;background:#EFEAE2}
+.table{width:82%;background:#fff;border-radius:12px;box-shadow:0 30px 50px -25px rgba(0,0,0,.6);padding:14px;font-size:12px}
+.table .tr{display:grid;grid-template-columns:1.3fr 1fr .8fr .9fr;gap:8px;padding:9px 8px;border-bottom:1px solid #EEE;align-items:center}
+.table .tr.th{font-weight:600;color:var(--muted);font-size:11px}
+.table em{font-style:normal;font-size:10px;font-weight:600;border-radius:6px;padding:2px 8px;text-align:center}
+.ok{background:#E5F4E4;color:#2C7A3F}.pend{background:#F9EEDA;color:#9A6A12}
+
+/* proceso */
+.process{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:repeating-linear-gradient(90deg,var(--circuit) 0 10px,transparent 10px 18px)}
+.step{position:relative;display:flex;flex-direction:column;gap:12px}
+.step .n{width:56px;height:56px;border-radius:12px;background:var(--cobalt);color:#fff;display:grid;place-items:center;font:800 22px Manrope;box-shadow:0 0 0 6px var(--paper)}
+.step h3{font-size:19px;font-weight:700;margin-top:6px}
+.step p{font-size:15px;color:var(--ink-2)}
+
+/* precios */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;gap:18px}
+.price h3{font-size:22px;font-weight:800}
+.price .amt{font:800 40px/1 Manrope;letter-spacing:-.03em}
+.price .amt small{display:block;font:500 14px Inter;color:var(--muted);letter-spacing:0;margin-bottom:8px}
+.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2);flex:1}
+.price li{display:flex;gap:10px}
+.price li svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--cobalt)}
+.price .btn{justify-content:center}
+.price.pop{border:2px solid var(--cobalt);position:relative;box-shadow:0 30px 60px -30px rgba(31,63,214,.4)}
+.price.pop::before{content:"La más pedida";position:absolute;top:-13px;left:32px;background:var(--cobalt);color:#fff;font:600 12px Inter;padding:5px 12px;border-radius:6px}
+.fee{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--white);border-radius:var(--radius);padding:26px 32px}
+.fee b{font:800 20px Manrope}
+.fee p{color:#BDBDBD;font-size:15px;margin-top:4px}
+.fee .amt{font:800 28px Manrope;color:var(--cobalt-light);white-space:nowrap}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* faq: chat de WhatsApp */
+.faq-grid .sec-head{margin-bottom:32px}
+.faq-grid .sec-head p:last-child{max-width:760px}
+.chat{background:#EFEDE8;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -40px rgba(10,10,10,.35)}
+.chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+.chat-top img{width:38px;height:38px;border-radius:10px}
+.chat-top b{display:block;font:700 16px Manrope;letter-spacing:-.01em}
+.chat-top small{font-size:13px;color:var(--muted)}
+.chat-body{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.pair,.chat-end{background-color:#EFEDE8;background-image:radial-gradient(rgba(10,10,10,.045) 1px,transparent 1px);background-size:18px 18px;padding:26px 24px 30px}
+.pair{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:10px 14px 8px;border-radius:12px;font-size:15.5px;line-height:1.5;position:relative;box-shadow:0 1px 1px rgba(10,10,10,.06)}
+.msg time{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:2px}
+.msg.q{align-self:flex-end;background:#DCE3FC;border-top-right-radius:4px;font-weight:600;color:var(--ink)}
+.msg.a{align-self:flex-start;background:var(--paper);border-top-left-radius:4px;color:var(--ink-2)}
+.chat-end{display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:stretch}
+.chat-end .btn-wa{margin-top:auto;align-self:flex-end}
+.btn-wa{background:#25D366;color:#0A0A0A;border:0;gap:10px;box-shadow:0 8px 20px -10px rgba(18,140,126,.6)}
+.btn-wa svg{width:20px;height:20px;fill:#0A0A0A;flex:none}
+.btn-wa:hover{background:#1FBF5B}
+.chat-end .msg{max-width:100%}
+.chat .msg,.chat .btn-wa{animation:flota 5s ease-in-out infinite}
+.pair .msg.a{animation-duration:5.6s;animation-delay:-1.3s}
+.pair:nth-child(2) .msg.q{animation-delay:-1.7s}.pair:nth-child(2) .msg.a{animation-delay:-3.1s}
+.pair:nth-child(3) .msg.q{animation-delay:-3.4s}.pair:nth-child(3) .msg.a{animation-delay:-.6s}
+.pair:nth-child(4) .msg.q{animation-delay:-2.4s}.pair:nth-child(4) .msg.a{animation-delay:-4.2s}
+.pair:nth-child(5) .msg.q{animation-delay:-.8s}.pair:nth-child(5) .msg.a{animation-delay:-2.2s}
+.chat-end .msg{animation-delay:-3.8s}.chat .btn-wa{animation-delay:-1.1s}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.chat .msg,.chat .btn-wa{animation:none}}
+@media (max-width:980px){.chat-body{grid-template-columns:repeat(2,1fr)}.cta-box{grid-template-columns:1fr}}
+@media (max-width:640px){.chat-body{grid-template-columns:1fr}.pair,.chat-end{padding:20px 16px 24px}}
+@media (max-width:600px){.msg{max-width:90%;font-size:15px}}
+
+/* cta */
+.cta{padding:0 0 40px}
+#contacto{scroll-margin-top:96px}
+.cta-box{background:var(--cobalt);color:#fff;border-radius:var(--radius);padding:64px 56px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.cta-copy{display:flex;flex-direction:column;gap:22px;position:relative}
+.cta-box h2{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:720px}
+.cta-box p{font-size:19px;opacity:.85;max-width:560px}
+.cta-box svg.deco{position:absolute;right:-50px;top:-60px;width:300px;opacity:.25}
+.cta-form{position:relative;background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px -30px rgba(10,10,10,.45)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.field em{font-style:normal;font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{font:400 16px Inter,sans-serif;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:var(--radius);min-height:48px;padding:12px 14px;width:100%;transition:border-color .15s,box-shadow .15s}
+.field textarea{resize:vertical;min-height:110px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230A0A0A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.field input::placeholder,.field textarea::placeholder{color:#8A8A86}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(31,63,214,.18)}
+.field.err input,.field.err textarea{border-color:#C62828}
+.f-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.f-msg{font-size:14px;color:var(--ink-2);margin:0}
+.f-msg.ok{color:#1B7F3B}.f-msg.bad{color:#C62828}
+.cta-form.sent .f-row,.cta-form.sent>.field{opacity:.5;pointer-events:none}
+.cta-form{padding:32px;gap:18px;border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 40px 80px -40px rgba(6,16,80,.7)}
+.cta-form .f-head{font:700 20px Manrope;letter-spacing:-.01em;margin-bottom:2px}
+.field input:hover,.field textarea:hover,.dd-btn:hover{border-color:#C9C9C4}
+.field input,.field textarea,.dd-btn{background:var(--paper)}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);font:400 16px Inter,sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dd-btn .dd-ph{color:#8A8A86}
+.dd-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.dd.open .dd-btn,.dd-btn:focus-visible{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(31,63,214,.18)}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd.err .dd-btn{border-color:#C62828}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 40px -18px rgba(10,10,10,.35);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.dd.open .dd-list{opacity:1;transform:none;pointer-events:auto}
+.dd-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 12px;border-radius:8px;font:400 15.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.dd-list li svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--cobalt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dd-list li.active{background:var(--white)}
+.dd-list li[aria-selected="true"]{font-weight:600}
+.dd-list li[aria-selected="true"] svg{opacity:1}
+.f-foot .btn{min-width:200px}
+.f-row-1{grid-template-columns:1fr}.f-row-1 .dd{order:-1}
+.cta-form p{opacity:1}
+.f-msg{color:var(--muted);font-size:14px!important}
+.cta-form .f-head{font-size:20px}
+.dd-list:focus{outline:none}
+.cta-form{padding:26px;gap:14px}
+.cta-form .f-row{gap:12px}
+.field input,.field textarea{min-height:44px;padding:10px 14px;font-size:15px}
+.field textarea{min-height:84px}
+.field.ico{position:relative}
+.field.ico input{padding-right:40px}
+.field.ico svg{position:absolute;right:13px;bottom:13px;width:18px;height:18px;fill:none;stroke:#9A9A95;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .15s}
+.field.ico input:focus + svg{stroke:var(--cobalt)}
+fieldset.opts{border:0;margin:0;padding:0;min-width:0}
+.opts legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:600}
+.opts legend em{font-style:normal;font-weight:400;color:var(--muted);margin-left:4px}
+.opt-grid{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);font:500 14.5px Inter,sans-serif;color:var(--ink);transition:border-color .15s,background .15s,color .15s}
+.opt svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-2)}
+.opt:hover span{border-color:#C9C9C4}
+.opt input:focus-visible + span{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(31,63,214,.18)}
+.opt input:checked + span{border-color:var(--cobalt);background:var(--cobalt-soft);color:var(--cobalt-dark);font-weight:600}
+.opt input:checked + span svg{color:var(--cobalt)}
+.opts.err .opt span{border-color:#C62828}
+.f-msg:empty{display:none}
+.f-state{position:absolute;inset:0;z-index:5;border-radius:var(--radius);background:var(--paper);display:grid;place-items:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.cta-form.loading .f-state,.cta-form.done .f-state{opacity:1;visibility:visible}
+.f-spin,.f-done{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .3s ease,transform .3s ease}
+.f-spin span{width:44px;height:44px;border-radius:50%;border:3px solid var(--cobalt-soft);border-top-color:var(--cobalt);animation:spin .8s linear infinite}
+.cta-form .f-spin p{font-size:15px;color:var(--muted);margin:0}
+.f-done{opacity:0;transform:translateY(6px);padding:0 24px}
+.cta-form.done .f-spin{opacity:0;transform:scale(.9)}
+.cta-form.done .f-done{opacity:1;transform:none}
+.f-done h3{font:800 26px Manrope;letter-spacing:-.02em;margin:6px 0 0}
+.cta-form .f-done p{font-size:16px;color:var(--ink-2);margin:0}
+.f-logo{width:96px;height:96px;overflow:visible}
+.f-logo .lg-bg{transform-origin:256px 256px;transform:scale(0) rotate(-12deg)}
+.f-logo .lg-p{opacity:0;transform:translateY(30px)}
+.f-logo .lg-l1,.f-logo .lg-l2{stroke-dasharray:1;stroke-dashoffset:1}
+.f-logo .lg-c1,.f-logo .lg-c2{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.cta-form.done .lg-bg{animation:lgPop .6s cubic-bezier(.34,1.56,.64,1) forwards}
+.cta-form.done .lg-p{animation:lgUp .45s ease .35s forwards}
+.cta-form.done .lg-l1{animation:lgDraw .45s ease .7s forwards}
+.cta-form.done .lg-c1{animation:lgDot .35s cubic-bezier(.34,1.56,.64,1) 1.1s forwards}
+.cta-form.done .lg-l2{animation:lgDraw .4s ease .85s forwards}
+.cta-form.done .lg-c2{animation:lgDot .35s cubic-bezier(.34,1.56,.64,1) 1.2s forwards}
+.cta-form.done .f-done h3,.cta-form.done .f-done p{animation:lgFade .4s ease 1.3s both}
+@keyframes lgPop{to{transform:scale(1) rotate(0)}}
+@keyframes lgUp{to{opacity:1;transform:none}}
+@keyframes lgDraw{to{stroke-dashoffset:0}}
+@keyframes lgDot{to{transform:scale(1)}}
+@keyframes lgFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cta-form.done .f-logo *{animation-duration:.01s!important;animation-delay:0s!important}.cta-form.done .f-done h3,.cta-form.done .f-done p{animation:none}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .brand{font-size:20px;color:var(--ink)}
+.foot .brand img{width:28px;height:28px}
+.foot nav{display:flex;gap:22px}
+.foot nav a:hover{color:var(--cobalt)}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.35);transition:transform .15s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{max-width:620px}
+  .nav ul{display:none}
+  .works{grid-template-columns:1fr}
+  .prices{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .steps::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--circuit) 0 10px,transparent 10px 18px)}
+  .step{flex-direction:row;align-items:flex-start;gap:18px}
+  .step .n{flex:none}
+  .step h3{margin-top:0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:76px 0}
+  .hero{padding:40px 0 72px}
+  .hero .lead{font-size:18px}
+  .laptop{margin-right:34px}
+  .phone{width:96px;border-radius:18px;padding:5px}
+  .phone .screen{border-radius:14px}
+  .caption{flex-wrap:wrap;padding-right:108px;font-size:13px}
+  .caption .dots{margin:0;width:100%}
+  .card,.price{padding:26px}
+  .cta-box{padding:44px 20px 20px;grid-template-columns:1fr;gap:28px}
+  .cta-form{padding:20px}
+  .f-row{grid-template-columns:1fr}
+  .nav .btn{min-height:44px;padding:0 18px}
+  .brand{font-size:22px}
+  .work .shot{height:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- CONFIGURACIÓN: número de WhatsApp en formato 549 + área sin 0 + número sin 15 (5491121853717) -->
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Pymefy, inicio"><img src="assets/pymefy-icono.svg" alt="">pyme<span class="fy">fy</span></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="btn btn-m btn-ghost" href="#contacto">Escribinos</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Llevá tu negocio al mundo <span class="fy">digital</span></h1>
+      <p class="lead">Landing, tienda en Tiendanube o sistema de gestión. Elegí lo que tu negocio necesita y lo hacemos a medida.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://wa.me/5491121853717?text=Hola%20Pymefy!%20Quiero%20cotizar%20mi%20web" target="_blank" rel="noopener">Cotizá tu web gratis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#trabajos">Mirá los trabajos</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <svg class="circuit" aria-hidden="true" viewBox="0 0 180 120" fill="none"><path d="M10 100H80V30H160" stroke="#7FA0FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="166" cy="30" r="9" fill="#1F3FD6"/><path d="M40 70H120" stroke="#7FA0FF" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="70" r="7" fill="#1F3FD6"/></svg>
+      <div class="laptop" aria-hidden="true">
+        <div class="lid">
+          <div class="display" id="display">
+            <div class="urlbar"><i></i><i></i><i></i><span id="url">viveniddo.com.ar/home-staging</span></div>
+            <div class="slide on" data-scroll="1" data-url="viveniddo.com.ar/home-staging" data-name="NIDDO" data-what="Landing de Home Staging en su Tiendanube"><img src="assets/proyectos/niddo-escritorio.webp" alt=""></div>
+            <div class="slide" data-url="Sistema de gestión · Panel" data-name="HomeSolutions" data-what="Sistema de control de gastos para obras"><img src="assets/proyectos/homesolutions-panel.webp" alt="" loading="lazy"></div>
+            <div class="slide" data-url="Sistema de gestión · Proyecto" data-name="HomeSolutions" data-what="Avance y presupuesto por obra"><img src="assets/proyectos/homesolutions-proyecto.webp" alt="" loading="lazy"></div>
+            <div class="slide" data-url="Sistema de gestión · Rentabilidad" data-name="HomeSolutions" data-what="Rentabilidad de cada proyecto"><img src="assets/proyectos/homesolutions-rentabilidad.webp" alt="" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="phone" aria-hidden="true"><div class="screen" id="phoneScreen"><img src="assets/proyectos/niddo-celular.webp" alt=""></div></div>
+      <p class="caption" aria-live="polite"><b id="capName">NIDDO</b><span id="capWhat">Landing de Home Staging en su Tiendanube</span><span class="dots" id="dots" aria-hidden="true"></span></p>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="marquee">
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>Landings que venden</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tiendas en Tiendanube</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Sistemas de gestión</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Control de gastos</span><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>Soporte web</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>CRM a medida</span><span><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Campañas en Meta</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>Landings que venden</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tiendas en Tiendanube</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Sistemas de gestión</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Control de gastos</span><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>Soporte web</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>CRM a medida</span><span><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Campañas en Meta</span>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Servicios</p>
+      <h2>Lo que se ve y lo que <span class="fy">ordena</span></h2>
+      <p>Elegí por dónde empezar: una web que vende, un sistema que te saca las planillas de encima o anuncios que te traen clientes.</p>
+    </div>
+    <div class="sorbit" id="sorbit">
+      <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg></div><h3>Landing</h3><p>Una página pensada para que te escriban o te compren. Ideal para un lanzamiento o una campaña.</p></article>
+      <article class="card feature"><span class="tag">Nuestro fuerte</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Landing + tienda en Tiendanube</h3><p>Tu landing dentro de tu tienda, con tus productos y compra directa.</p></article>
+      <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div><h3>Sistema de gestión</h3><p>Clientes, pedidos o stock en un solo lugar, con una pantalla simple.</p></article>
+      <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></div><h3>Base de datos + interfaz</h3><p>Tu información ordenada en una base propia, con una pantalla simple para cargarla y consultarla.</p></article>
+      <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg></div><h3>Control de gastos</h3><p>Cada gasto con su comprobante, por persona y por categoría.</p></article>
+      <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></div><h3>Campañas en Meta</h3><p>Anuncios en Instagram y Facebook que llevan gente directo a tu landing.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div><h3>Soporte para tu web</h3><p>¿Tu web ya está hecha y nadie te contesta? Hacemos cambios y mejoras sobre lo que ya tenés.</p></article>
+    </div>
+    <div class="orbit-nav">
+      <p class="now" aria-live="polite">Servicio <b id="sNow">1</b> de 7</p>
+      <button class="btn btn-icon" id="sPrev" type="button" aria-label="Servicio anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="btn btn-icon" id="sNext" type="button" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Trabajos</p>
+      <h2>Hecho para negocios <span class="fy">reales</span></h2>
+      <p>Nada de ejemplos inventados: esto ya está funcionando.</p>
+    </div>
+    <div class="works">
+      <article class="work reveal">
+        <div class="shot shot-a"><img src="assets/proyectos/niddo-hero.webp" alt="Página de Home Staging de NIDDO" loading="lazy"></div>
+        <div class="info">
+          <div class="meta"><span>Mejora sobre su web</span><span>Muebles y deco</span></div>
+          <h3>NIDDO</h3>
+          <p>Sumamos una página de Home Staging a su tienda ya armada, adaptando el diseño al trabajo externo previo para que se vea como parte del sitio. Las consultas llegan directo a los mensajes de Tiendanube.</p>
+        </div>
+      </article>
+      <article class="work reveal">
+        <div class="shot shot-b"><img src="assets/proyectos/homesolutions-proyecto.webp" alt="Pantalla de avance de una obra en el sistema de HomeSolutions, con datos difuminados" loading="lazy"></div>
+        <div class="info">
+          <div class="meta"><span>Sistema a medida</span><span>Obras y proyectos</span></div>
+          <h3>HomeSolutions</h3>
+          <p>Control de gastos hecho a medida para una empresa que realiza obras y proyectos que requieren control. Diseñamos su base de datos desde cero para su forma de trabajar: obras por fases, proveedores, cobros pendientes y la rentabilidad de cada proyecto.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2>Lo que siempre nos <span class="fy">preguntan</span></h2>
+    </div>
+    <div class="chat" id="chat">
+      <div class="chat-top"><img src="assets/pymefy-icono.svg" alt=""><div><b>Pymefy</b><small>Preguntas frecuentes</small></div></div>
+      <div class="chat-body">
+          <div class="pair">
+            <div class="msg q">¿Cuánto cuesta?<time>10:02</time></div>
+            <div class="msg a">Depende de lo que necesites. Contanos tu negocio y te pasamos un presupuesto sin compromiso.<time>10:02</time></div>
+          </div>
+          <div class="pair">
+            <div class="msg q">¿Y si ya tengo una web?<time>10:03</time></div>
+            <div class="msg a">Trabajamos sobre lo que ya tenés: cambios, mejoras o páginas nuevas, aunque la haya hecho otra persona.<time>10:03</time></div>
+          </div>
+          <div class="pair">
+            <div class="msg q">¿Necesito Tiendanube?<time>10:04</time></div>
+            <div class="msg a">Solo para la tienda. La landing y los sistemas funcionan sin Tiendanube.<time>10:04</time></div>
+          </div>
+          <div class="pair">
+            <div class="msg q">¿Cuánto tarda?<time>10:05</time></div>
+            <div class="msg a">Una landing, de 1 a 2 semanas. Para un sistema a medida te damos el plazo en la propuesta.<time>10:05</time></div>
+          </div>
+          <div class="pair">
+            <div class="msg q">¿Tengo que saber de tecnología?<time>10:06</time></div>
+            <div class="msg a">No. Nos ocupamos de todo y te dejamos todo andando, listo para usar.<time>10:06</time></div>
+          </div>
+          <div class="chat-end">
+            <div class="msg a">¿Te quedó alguna duda? Escribinos y la vemos juntos.<time>10:07</time></div>
+            <a class="btn btn-m btn-wa" href="https://wa.me/5491121853717?text=Hola%20Pymefy!%20Tengo%20una%20pregunta" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1.1 12 .1 5.4.1.1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3z"/></svg>Preguntá por WhatsApp</a>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contacto">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <svg class="deco" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M20 180V100H120V30" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="20" r="14" fill="#fff"/><path d="M60 140H180" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="188" cy="140" r="12" fill="#fff"/></svg>
+      <div class="cta-copy">
+        <p class="kicker" style="color:#C9D4FF">¿Arrancamos?</p>
+        <h2>Contanos tu negocio y te decimos cómo llevarlo a lo digital</h2>
+      </div>
+      <!-- CONFIGURACIÓN: este es el mail donde querés recibir las consultas -->
+      <form class="cta-form" id="ctaForm" action="https://formsubmit.co/ajax/federicohanselmann@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nueva consulta desde la web de Pymefy">
+        <input type="hidden" name="_template" value="table">
+        <p class="f-head">Contanos de tu proyecto</p>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="f-row">
+          <label class="field ico"><span>Nombre</span><input name="Nombre" type="text" autocomplete="name" required placeholder="Tu nombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></label>
+          <label class="field ico"><span>Email</span><input name="Email" type="email" autocomplete="email" required placeholder="tu@email.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></label>
+        </div>
+        <fieldset class="field opts" id="opts">
+          <legend>¿Qué necesitás? <em>Podés elegir más de una</em></legend>
+          <div class="opt-grid">
+            <label class="opt"><input type="checkbox" name="Necesita" value="Landing"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg>Landing</span></label>
+            <label class="opt"><input type="checkbox" name="Necesita" value="Tienda online"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Tienda online</span></label>
+            <label class="opt"><input type="checkbox" name="Necesita" value="Sistema de gestión"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Sistema de gestión</span></label>
+            <label class="opt"><input type="checkbox" name="Necesita" value="Soporte web"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Soporte web</span></label>
+            <label class="opt"><input type="checkbox" name="Necesita" value="Todavía no sé"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><path d="M12 17h.01"/></svg>Todavía no sé</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>¿Qué querés resolver?</span><textarea name="Mensaje" rows="3" required placeholder="Ej.: vendo por Instagram y quiero que me compren desde una web"></textarea></label>
+        <div class="f-foot">
+          <button class="btn btn-primary" type="submit">Enviá tu consulta</button>
+          <p class="f-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="f-state" aria-hidden="true">
+          <div class="f-spin"><span></span><p>Enviando tu consulta…</p></div>
+          <div class="f-done">
+            <svg class="f-logo" viewBox="0 0 512 512" aria-hidden="true">
+              <rect class="lg-bg" width="512" height="512" rx="112.6" fill="#1F3FD6"/>
+              <path class="lg-p" d="M226.66 335.55Q196.64 335.55 176.31 321.3Q155.98 307.05 145.72 282.445Q135.46 257.84 135.46 227.25Q135.46 196.28 145.72 171.77Q155.98 147.26 175.835 133.105Q195.69 118.95 224.95 118.95Q254.02 118.95 275.395 133.105Q296.77 147.26 308.55 171.675Q320.33 196.09 320.33 227.25Q320.33 258.03 308.74 282.54Q297.15 307.05 276.06 321.3Q254.97 335.55 226.66 335.55ZM127.67 421.05V124.65H168.14V268.67H173.84V421.05ZM219.63 294.51Q237.49 294.51 249.08 285.58Q260.67 276.65 266.275 261.355Q271.88 246.06 271.88 227.25Q271.88 208.63 266.18 193.335Q260.48 178.04 248.51 169.015Q236.54 159.99 218.11 159.99Q200.63 159.99 189.61 168.445Q178.59 176.9 173.365 192.005Q168.14 207.11 168.14 227.25Q168.14 247.2 173.365 262.4Q178.59 277.6 189.895 286.055Q201.2 294.51 219.63 294.51Z" fill="#F7F7F5"/>
+              <path class="lg-l1" d="M352 200 H420 V120" fill="none" stroke="#7FA0FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+              <circle class="lg-c1" cx="420" cy="104" r="26" fill="#F7F7F5"/>
+              <path class="lg-l2" d="M352 300 H430" stroke="#7FA0FF" stroke-width="18" stroke-linecap="round" pathLength="1"/>
+              <circle class="lg-c2" cx="446" cy="300" r="22" fill="#F7F7F5"/>
+            </svg>
+            <h3>¡Consulta enviada!</h3>
+            <p>Gracias por escribirnos. Te respondemos en el día.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="brand"><img src="assets/pymefy-icono.svg" alt="">pyme<span class="fy">fy</span></a>
+    <nav>
+      <a href="https://instagram.com/pymefydigital" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5491121853717" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#servicios">Servicios</a>
+    </nav>
+    <span>© 2026 Pymefy · Hecho en Argentina</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5491121853717?text=Hola%20Pymefy!" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1.1 12 .1 5.4.1.1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3z"/></svg>
+</a>
+
+<script>
+  const h=document.querySelector('header');
+  addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Compu del hero: recorre los proyectos
+(function(){
+  const slides=[...document.querySelectorAll('#display .slide')];
+  if(!slides.length) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const url=document.getElementById('url'), capName=document.getElementById('capName'), capWhat=document.getElementById('capWhat'), dots=document.getElementById('dots');
+  slides.forEach(()=>dots.appendChild(document.createElement('i')));
+  const phoneImg=document.querySelector('#phoneScreen img');
+  function setPhone(){ if(phoneImg.naturalHeight){ const sc=phoneImg.parentElement; const d=sc.clientHeight-phoneImg.clientHeight; sc.style.setProperty('--dist', Math.min(0,d)+'px'); phoneImg.style.setProperty('--dist', Math.min(0,d)+'px'); } }
+  phoneImg.complete?setPhone():phoneImg.addEventListener('load',setPhone); addEventListener('resize',setPhone);
+  let i=0, timer;
+  function show(n){
+    slides.forEach((s,k)=>s.classList.toggle('on',k===n));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n));
+    const s=slides[n]; url.textContent=s.dataset.url; capName.textContent=s.dataset.name; capWhat.textContent=s.dataset.what;
+    const img=s.querySelector('img'); let wait=3800;
+    if(s.dataset.scroll && !reduce){
+      img.style.transition='none'; img.style.transform='translateY(0)';
+      const d=Math.max(0,img.clientHeight-s.clientHeight);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ img.style.transition='transform 7s cubic-bezier(.45,0,.25,1) .8s'; img.style.transform='translateY(-'+d+'px)'; }));
+      wait=9200;
+    }
+    clearTimeout(timer); if(!reduce) timer=setTimeout(()=>{i=(i+1)%slides.length; show(i);},wait);
+  }
+  const first=slides[0].querySelector('img');
+  first.complete?show(0):first.addEventListener('load',()=>show(0));
+})();
+
+
+// Servicios: órbita de tarjetas que gira sola y con flechas
+(function(){
+  const o=document.getElementById('sorbit'); if(!o) return;
+  const cards=[...o.children], n=cards.length, step=2*Math.PI/n;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduce) return;
+  let ang=0, target=0, hold=false, timer;
+  const nowEl=document.getElementById('sNow');
+  function go(d){ target+=d*step; restart(); }
+  function restart(){ clearInterval(timer); timer=setInterval(()=>{ if(!hold) target+=step; },3800); }
+  document.getElementById('sNext').addEventListener('click',()=>go(1));
+  document.getElementById('sPrev').addEventListener('click',()=>go(-1));
+  o.addEventListener('mouseenter',()=>hold=true); o.addEventListener('mouseleave',()=>hold=false);
+  function frame(){
+    ang+=(target-ang)*0.08;
+    const w=o.clientWidth, narrow=w<640, rx=w*(narrow?0.26:0.36), ry=narrow?18:36;
+    let front=0, best=-2;
+    cards.forEach((c,i)=>{
+      const th=i*step-ang, z=Math.cos(th), k=(z+1)/2;
+      if(z>best){best=z;front=i;}
+      const x=Math.sin(th)*rx, y=z*ry, sc=.66+.34*k;
+      c.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
+      c.style.setProperty('--fade',(.2+.8*k*k).toFixed(3)); c.style.zIndex=Math.round(k*100);
+      c.style.filter=k<.45?'blur('+((.45-k)*3).toFixed(2)+'px)':'none';
+      c.setAttribute('aria-hidden', z<.9?'true':'false');
+    });
+    nowEl.textContent=front+1;
+    requestAnimationFrame(frame);
+  }
+  restart(); requestAnimationFrame(frame);
+})();
+
+
+
+// Formulario de contacto: se envía por mail sin salir de la página
+(function(){
+  const f=document.getElementById('ctaForm'); if(!f) return;
+  const msg=f.querySelector('.f-msg'), btn=f.querySelector('button[type=submit]');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); msg.className='f-msg'; msg.textContent='';
+    let ok=true;
+    f.querySelectorAll('[required]').forEach(el=>{
+      const bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));
+      el.closest('.field').classList.toggle('err',bad); if(bad&&ok){ok=false;el.focus();}
+    });
+    const op=document.getElementById('opts'); if(op&&!op.querySelector('input:checked')){op.classList.add('err'); if(ok){ok=false;op.querySelector('input').focus();}}
+    if(!ok){msg.className='f-msg bad';msg.textContent='Completá los campos marcados.';return;}
+    if(f.action.includes('TU-EMAIL')){msg.className='f-msg bad';msg.textContent='Falta configurar el mail de destino.';return;}
+    btn.disabled=true; f.classList.add('loading');
+    const st=f.querySelector('.f-state'); st.setAttribute('aria-hidden','false');
+    const wait=new Promise(r=>setTimeout(r,600)); // el círculo de carga se ve al menos un momento
+    const ctl=new AbortController(), tope=setTimeout(()=>ctl.abort(),8000); // si tarda más de 8 s, avisa
+    try{
+      const [r]=await Promise.all([fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ctl.signal}).finally(()=>clearTimeout(tope)),wait]);
+      if(!r.ok) throw 0;
+      f.classList.add('done'); msg.className='f-msg'; msg.textContent='¡Consulta enviada! Te respondemos en el día.';
+    }catch(_){
+      await wait; f.classList.remove('loading'); st.setAttribute('aria-hidden','true'); btn.disabled=false;
+      msg.className='f-msg bad';msg.textContent='No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.';
+    }
+  });
+  f.querySelectorAll('[required]').forEach(el=>el.addEventListener('input',()=>el.closest('.field').classList.remove('err')));
+  f.querySelectorAll('.opt input').forEach(el=>el.addEventListener('change',()=>document.getElementById('opts').classList.remove('err')));
+})();
+
+</script>
+</body>
+</html>
