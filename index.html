@@ -112,9 +112,10 @@ header.scrolled{border-color:var(--line)}
 .card h3{font-size:21px;font-weight:800}
 .card p{color:var(--ink-2);font-size:15px;line-height:1.5}
 .card .tag{align-self:flex-start}
-.card .ico img{display:none;width:30px;height:30px;object-fit:contain}
-.card .ico.logo{background:#fff;border:1px solid var(--line)}
+.card .ico img{display:none;height:26px;width:auto;max-width:130px;object-fit:contain}
+.card .ico.logo{width:auto;align-self:flex-start;padding:0 14px;background:#fff;border:1px solid var(--line)}
 .card .ico.logo svg{display:none}.card .ico.logo img{display:block}
+.card.feature .ico.logo{background:#fff}
 
 .card>*{opacity:var(--fade,1)}
 .card.feature{background:var(--ink);color:var(--white);border-color:var(--ink)}
