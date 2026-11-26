@@ -520,12 +520,13 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(
         <p class="kicker" style="color:#C9D4FF">¿Arrancamos?</p>
         <h2>Contanos tu negocio y te decimos cómo llevarlo a lo digital</h2>
       </div>
-      <!-- CONFIGURACIÓN: este es el mail donde querés recibir las consultas -->
-      <form class="cta-form" id="ctaForm" action="https://formsubmit.co/ajax/federicohanselmann@gmail.com" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="Nueva consulta desde la web de Pymefy">
-        <input type="hidden" name="_template" value="table">
+      <!-- CONFIGURACIÓN: las consultas llegan por Web3Forms al mail asociado a esta access_key (federicohanselmann@gmail.com) -->
+      <form class="cta-form" id="ctaForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="1ebcd3ca-31fe-437b-9959-3a5107565233">
+        <input type="hidden" name="subject" value="Nueva consulta desde la web de Pymefy">
+        <input type="hidden" name="from_name" value="Web de Pymefy">
         <p class="f-head">Contanos de tu proyecto</p>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="f-row">
           <label class="field ico"><span>Nombre</span><input name="Nombre" type="text" autocomplete="name" required placeholder="Tu nombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></label>
           <label class="field ico"><span>Email</span><input name="Email" type="email" autocomplete="email" required placeholder="tu@email.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></label>
@@ -670,7 +671,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(
     const ctl=new AbortController(), tope=setTimeout(()=>ctl.abort(),30000); // si tarda más de 30 s, avisa
     const spinTxt=f.querySelector('.f-spin p'), lento=setTimeout(()=>{spinTxt.textContent='Casi listo, puede tardar unos segundos…';},5000);
     try{
-      const [r]=await Promise.all([fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ctl.signal}).finally(()=>clearTimeout(tope)),wait]);
+      const fd=new FormData(f); const nec=fd.getAll('Necesita'); fd.delete('Necesita'); fd.append('Necesita',nec.join(', ')); fd.append('replyto',fd.get('Email')||'');
+      const [r]=await Promise.all([fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ctl.signal}).finally(()=>clearTimeout(tope)),wait]);
       clearTimeout(lento);
       const data=await r.json().catch(()=>({}));
       if(!r.ok||String(data.success)!=='true') throw 0;
