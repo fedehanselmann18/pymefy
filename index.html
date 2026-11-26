@@ -112,6 +112,10 @@ header.scrolled{border-color:var(--line)}
 .card h3{font-size:21px;font-weight:800}
 .card p{color:var(--ink-2);font-size:15px;line-height:1.5}
 .card .tag{align-self:flex-start}
+.card .ico img{display:none;width:30px;height:30px;object-fit:contain}
+.card .ico.logo{background:#fff;border:1px solid var(--line)}
+.card .ico.logo svg{display:none}.card .ico.logo img{display:block}
+
 .card>*{opacity:var(--fade,1)}
 .card.feature{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .card.feature p{color:#C8C8C8}
@@ -412,8 +416,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(
 
 <div class="strip" aria-hidden="true">
   <div class="marquee">
-    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>Landings que venden</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tiendas en Tiendanube</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Sistemas de gestión</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Control de gastos</span><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>Soporte web</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>CRM a medida</span><span><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Campañas en Meta</span>
-    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>Landings que venden</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tiendas en Tiendanube</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Sistemas de gestión</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Control de gastos</span><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>Soporte web</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>CRM a medida</span><span><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Campañas en Meta</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>Landings que venden</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tiendas en Tiendanube</span><span><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><rect x="7" y="11" width="3" height="5"/><rect x="12" y="8" width="3" height="8"/></svg>Panel para Mercado Libre</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Sistemas de gestión</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Control de gastos</span><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>Soporte web</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>CRM a medida</span><span><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Campañas en Meta</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>Landings que venden</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tiendas en Tiendanube</span><span><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><rect x="7" y="11" width="3" height="5"/><rect x="12" y="8" width="3" height="8"/></svg>Panel para Mercado Libre</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Sistemas de gestión</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Control de gastos</span><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>Soporte web</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>CRM a medida</span><span><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Campañas en Meta</span>
   </div>
 </div>
 
@@ -426,7 +430,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(
     </div>
     <div class="sorbit" id="sorbit">
       <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg></div><h3>Landing</h3><p>Una página pensada para que te escriban o te compren. Ideal para un lanzamiento o una campaña.</p></article>
-      <article class="card feature"><span class="tag">Nuestro fuerte</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Landing + tienda en Tiendanube</h3><p>Tu landing dentro de tu tienda, con tus productos y compra directa.</p></article>
+      <article class="card feature"><span class="tag">Nuestro fuerte</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><img src="assets/marcas/tiendanube.svg" alt="Tiendanube" onload="this.parentNode.classList.add('logo')" onerror="this.remove()"></div><h3>Landing + tienda en Tiendanube</h3><p>Tu landing dentro de tu tienda, con tus productos y compra directa.</p></article>
+      <article class="card "><span class="tag">Nuevo</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><rect x="7" y="11" width="3" height="5"/><rect x="12" y="8" width="3" height="8"/><rect x="17" y="13" width="2" height="3"/></svg><img src="assets/marcas/mercadolibre.svg" alt="Mercado Libre" onload="this.parentNode.classList.add('logo')" onerror="this.remove()"></div><h3>Tus ventas de Mercado Libre, en tu panel</h3><p>Ventas, preguntas y stock de tu cuenta, en una pantalla propia y sin planillas.</p></article>
       <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div><h3>Sistema de gestión</h3><p>Clientes, pedidos o stock en un solo lugar, con una pantalla simple.</p></article>
       <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></div><h3>Base de datos + interfaz</h3><p>Tu información ordenada en una base propia, con una pantalla simple para cargarla y consultarla.</p></article>
       <article class="card "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg></div><h3>Control de gastos</h3><p>Cada gasto con su comprobante, por persona y por categoría.</p></article>
@@ -434,7 +439,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(
       <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div><h3>Soporte para tu web</h3><p>¿Tu web ya está hecha y nadie te contesta? Hacemos cambios y mejoras sobre lo que ya tenés.</p></article>
     </div>
     <div class="orbit-nav">
-      <p class="now" aria-live="polite">Servicio <b id="sNow">1</b> de 7</p>
+      <p class="now" aria-live="polite">Servicio <b id="sNow">1</b> de 8</p>
       <button class="btn btn-icon" id="sPrev" type="button" aria-label="Servicio anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button class="btn btn-icon" id="sNext" type="button" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
@@ -662,12 +667,16 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(
     btn.disabled=true; f.classList.add('loading');
     const st=f.querySelector('.f-state'); st.setAttribute('aria-hidden','false');
     const wait=new Promise(r=>setTimeout(r,600)); // el círculo de carga se ve al menos un momento
-    const ctl=new AbortController(), tope=setTimeout(()=>ctl.abort(),8000); // si tarda más de 8 s, avisa
+    const ctl=new AbortController(), tope=setTimeout(()=>ctl.abort(),30000); // si tarda más de 30 s, avisa
+    const spinTxt=f.querySelector('.f-spin p'), lento=setTimeout(()=>{spinTxt.textContent='Casi listo, puede tardar unos segundos…';},5000);
     try{
       const [r]=await Promise.all([fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ctl.signal}).finally(()=>clearTimeout(tope)),wait]);
-      if(!r.ok) throw 0;
+      clearTimeout(lento);
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok||String(data.success)!=='true') throw 0;
       f.classList.add('done'); msg.className='f-msg'; msg.textContent='¡Consulta enviada! Te respondemos en el día.';
     }catch(_){
+      clearTimeout(lento); spinTxt.textContent='Enviando tu consulta…';
       await wait; f.classList.remove('loading'); st.setAttribute('aria-hidden','true'); btn.disabled=false;
       msg.className='f-msg bad';msg.textContent='No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.';
     }
